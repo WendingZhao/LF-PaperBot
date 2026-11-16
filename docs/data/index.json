@@ -1,7 +1,65 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-09T15:36:42.719628+08:00",
+  "updated_at": "2026-11-16T15:37:43.578344+08:00",
   "papers": [
+    {
+      "base_id": "2611.17957",
+      "arxiv_id": "2611.17957v1",
+      "version": 1,
+      "title": "MacroGS: Macro-Pixel Shared Gaussian Primitives for Arbitrary-Scale Light Field Super-Resolutio",
+      "abstract": "Arbitrary-scale light field spatial super-resolution reconstructs high-resolution views at any requested scale from low-resolution multi-view observations. Gaussian primitives enable continuous reconstruction, but generating separate primitive sets for each view redundantly encodes shared scene structure across views and causes the primitive count grow linearly with the number of views. To avoid such redundancy, we propose MacroGS, a feed-forward decoder that jointly predicts a single shared Gaussian set per macro pixel rather than generating separate sets for each view. Disparity-dependent replacement and angle-conditioned appearance allow each set to be reused across all output views, keeping the predicted primitive count independent of the number of views at each requested scale. The decoder iteratively predicts per-primitive disparities, retrieves the corresponding multi-view features, and updates the primitive states. Gaussian splatting and residual refinement then reconstruct the output light field. Despite being learned without geometric supervision, the predicted disparities strongly correlate with underlying scene geometry. Experiments across five benchmarks demonstrate that MacroGS integrates effectively with diverse light field encoders, improving reconstruction quality at fixed scales while achieving leading performance across most evaluated arbitrary-scale settings. The decoder also achieves speedups of approximately $2$-$10\\times$ over state-of-the-art implicit light field decoders and $10$-$18\\times$ over the view-wise Gaussian baseline.",
+      "authors": [
+        "Zeqiang Wei",
+        "Angulia Yang",
+        "Min Xu"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "published": "2026-11-13T09:48:48Z",
+      "updated": "2026-11-13T09:48:48Z",
+      "pdf_url": "https://arxiv.org/pdf/2611.17957v1",
+      "source": "arxiv",
+      "source_url": "https://arxiv.org/abs/2611.17957v1",
+      "doi": "",
+      "venue": "",
+      "publication_year": 0,
+      "publication_month": "",
+      "date_basis": "published",
+      "sources": [
+        "arxiv"
+      ],
+      "content_scope": "full_text",
+      "tasks": [
+        "空间超分"
+      ],
+      "relevance_score": 0.95,
+      "research_score": 0.8,
+      "experiment_score": 0.85,
+      "code_score": 0.3,
+      "rank_score": 0.8725,
+      "evidence": "提出MacroGS用于任意尺度光场空间超分辨率，通过宏像素共享高斯基元实现多视图连续重建。",
+      "report": {
+        "tldr": "MacroGS 提出一种前馈解码器，将光场超分中高斯图元的生成单元从单个视角像素改为宏像素（同一空间坐标跨 U×V 个视角的样本），每个宏像素只预测一组 K 个共享高斯图元，供所有输出视角复用。通过视差相关的替换与角度条件外观，图元数量从视图独立的 UVKhw 降为 Khw，与视角数无关。解码器迭代预测逐图元视差、读取多视角特征并更新图元状态，再经高斯泼溅与残差精修重建输出光场。在五个基准上，该方法可即插即用地提升八种光场编码器，并在多数任意尺度设置下取得领先性能，解码速度较隐式解码器快约 2–10 倍、较逐视角高斯基线快 10–18 倍。",
+        "problem": "任意尺度光场空间超分需要从低分辨率多视角观测重建任意请求尺度的高分辨率子孔径图像，同时保留输入视点网格。现有基于坐标的隐式解码器需在每个视角的高分辨率网格上逐点查询，速度随查询坐标数增长而变慢；显式二维高斯解码器若直接逐视角应用，会为每个视角单独生成图元集，导致跨视角共享的场景结构被重复参数化，图元数量随视角数线性增长。论文要解决的核心问题是：如何在保持连续、任意尺度重建能力的同时，避免逐视角图元集的冗余，使图元数量与视角数解耦。",
+        "modeling": "论文将光场表示为低分辨率多视角观测，目标是在请求尺度 s 下重建 U×V 个高分辨率子孔径图像。关键建模变化是生成单元由单个视角像素改为宏像素：对每个低分辨率空间坐标，跨 U×V 个视角的样本共同生成 K 个高斯图元，所有输出视角共享这组图元。对空间尺寸 h×w 的输入，图元总数为 Khw，而逐视角设计为 UVKhw。每个图元带有视差参数，用于控制其跨视角的位移轨迹；外观以角度为条件，使同一图元在不同视角呈现不同颜色。由于宏像素样本在几何上并不对齐，联合预测需借助逐图元视差将跨视角特征读取与图元位移耦合起来。",
+        "method": "MacroGS 是一个前馈解码器。对每个宏像素，它迭代地预测逐图元视差，依据视差从多视角特征中检索对应特征，并更新图元状态；随后通过高斯泼溅在请求尺度上渲染，再用残差精修分支重建输出光场。共享图元集通过视差相关替换与角度条件外观在所有输出视角间复用，因此每个请求尺度下预测的图元数量与视角数无关。论文强调该解码器无需几何监督，仅通过重建损失学习视差；实验显示学习到的视差与底层场景几何强相关。方法可作为解码器与多种光场编码器组合，并在固定尺度上经尺度特定微调带来提升。",
+        "occlusion": "论文材料未说明显式的去遮挡任务设计。与遮挡相关的机制仅体现在：宏像素样本在几何上不对齐，联合预测需依赖逐图元视差处理跨视角位移；角度条件外观允许同一图元在不同视角呈现不同颜色，从而在一定程度上容纳视角相关变化。材料未给出遮挡掩码、视角互补选择或遮挡区域恢复的专门机制，也未报告去遮挡相关指标。",
+        "experiments": "实验在五个基准上进行，比较了八种光场编码器（LF-InterNet、LF-DFnet、LF-IINet、LFT、DistgSSR、EPIT、LF-DET、RASLF）在 ×2 与 ×4 固定尺度下的表现。加入 MacroGS 后，所有编码器在两个尺度上的平均 PSNR 均有提升，×4 增益为 0.34–0.70 dB，且每个编码器在每个数据集上均有改进；×2 增益普遍较小，宽基线数据集 STF-gantry 增益最大。以 PSNR 为例，DistgSSR+MacroGS 在 ×4 上由 31.38 提升至 31.91 dB，EPIT+MacroGS 由 31.51 提升至 31.89 dB，RASLF+MacroGS 由 31.67 提升至 31.97 dB。与逐视角高斯基线 GSASR 相比，MacroGS 在每个尺度上更准确，同时参数量远少、解码速度快一个数量级；在 ×8 时约比 SEIIF 快三倍。解码速度整体较先进隐式光场解码器快约 2–10 倍，较逐视角高斯基线快 10–18 倍。误差可视化显示误差集中在物体边界并随尺度增大，GSASR 边界误差最大且平坦区域有散乱误差，MacroGS 在低尺度下改善最明显；在训练未使用的 ×16 尺度上，MacroGS 对分辨率图卡收敛线条的保持距离长于 GSASR 与 SEIIF。论文还评估了学习视差与场景几何的相关性：在 ×4 下按中心视角不透明度加权平均每个宏像素的 K 个图元视差，参考视差在 HCIold 上用真值、在 HCInew 上用 SPO 估计，在纹理区域计算 Pearson 相关系数。材料未给出 SSIM、LPIPS 的具体数值，也未给出各方法的参数量绝对值与逐项速度数值。",
+        "resources": "论文材料提到代码已在 Github 公开，但未给出具体链接。计时在单张 Tesla V100 上进行，输入为 5×5×32×32。参数量方面，材料仅说明 MacroGS 相比 GSASR 使用远少参数、图元数由 UVKhw 降为 Khw，并提到部分组合与基线的参数量来自 SEIIF、SAEIIF 的引用，但未在节选中列出具体数值。训练数据、训练策略细节、学习率与迭代次数等复现信息在材料中未说明。",
+        "limitations": "论文材料未系统列出局限性。从节选可观察到：误差主要集中在物体边界并随超分尺度增大而增长；在 ×2 等低尺度下部分编码器的增益很小（如 LF-IINet 仅 0.01–0.07 dB），说明提升幅度依赖编码器与数据集；固定尺度提升需经尺度特定微调。材料未说明在极端遮挡、大视差或视角数变化下的失效情形，也未给出 SSIM、LPIPS 等感知指标，相关结论无法从材料核验。",
+        "insight": "MacroGS 的核心洞见是把光场超分中高斯图元的生成单元从视角像素上移到宏像素，用逐图元视差把跨视角特征读取与渲染位移耦合起来，从而在保持连续任意尺度重建的同时消除跨视角冗余。这一设计使图元数量与视角数解耦，带来显著的参数与速度优势，且不损失精度；视差仅由重建损失学习却与场景几何强相关，说明共享图元集本身可承载几何结构。该思路可推广到其他多视角连续表示任务，但边界误差与低尺度增益有限提示需进一步处理遮挡边界与尺度自适应。"
+      },
+      "issue_url": "https://github.com/WendingZhao/LF-PaperBot/issues/267",
+      "issue_number": 267,
+      "cover_url": "assets/previews/2611.17957.webp",
+      "first_seen": "20261115",
+      "last_seen": "20261115",
+      "appeared_dates": [
+        "20261115"
+      ],
+      "is_version_update": false
+    },
     {
       "base_id": "crossref-ad6b54031132bdeaa328",
       "arxiv_id": "crossref-ad6b54031132bdeaa328",
@@ -12337,6 +12395,9 @@
     "20261101": [],
     "20261108": [
       "crossref-ad6b54031132bdeaa328"
+    ],
+    "20261115": [
+      "2611.17957"
     ]
   },
   "source_runs": {
@@ -13598,6 +13659,21 @@
         "status": "partial",
         "count": 12,
         "error": "result limit reached; increase CROSSREF_MAX_PAGES"
+      },
+      "cvf": {
+        "status": "ok",
+        "count": 13
+      }
+    },
+    "20261115": {
+      "arxiv": {
+        "status": "ok",
+        "count": 2
+      },
+      "crossref": {
+        "status": "failed",
+        "count": 0,
+        "error": "TypeError"
       },
       "cvf": {
         "status": "ok",
