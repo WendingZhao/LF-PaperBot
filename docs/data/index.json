@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-16T15:37:43.578344+08:00",
+  "updated_at": "2026-11-23T16:33:07.266772+08:00",
   "papers": [
     {
       "base_id": "2611.17957",
@@ -12398,7 +12398,8 @@
     ],
     "20261115": [
       "2611.17957"
-    ]
+    ],
+    "20261122": []
   },
   "source_runs": {
     "20261018": {
@@ -13666,6 +13667,21 @@
       }
     },
     "20261115": {
+      "arxiv": {
+        "status": "ok",
+        "count": 2
+      },
+      "crossref": {
+        "status": "failed",
+        "count": 0,
+        "error": "TypeError"
+      },
+      "cvf": {
+        "status": "ok",
+        "count": 13
+      }
+    },
+    "20261122": {
       "arxiv": {
         "status": "ok",
         "count": 2
