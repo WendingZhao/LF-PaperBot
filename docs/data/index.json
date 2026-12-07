@@ -1,7 +1,68 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T17:26:16.398152+08:00",
+  "updated_at": "2026-12-07T17:26:54.453606+08:00",
   "papers": [
+    {
+      "base_id": "crossref-8ba6fce96f6cb6feb2df",
+      "arxiv_id": "crossref-8ba6fce96f6cb6feb2df",
+      "version": 1,
+      "title": "A low-cost color-lenslet video-acquisition system with efficient compression using monochrome plenoptic and RGB cameras",
+      "abstract": "The paper presents a low-cost color lenslet video acquisition system that integrates a monochrome plenoptic camera with one RGB camera. Through checkerboard-based geometric calibration, a single RGB image is mapped onto all grayscale multiview data to generate full-color lenslet light field output. Compared with conventional RGB plenoptic cameras, the proposed system requires no color filter array on the plenoptic sensor, reducing hardware cost, system complexity, and manufacturing difficulty. The monochrome sensor captures the full visible spectrum without color filter array (CFA)-induced light loss, providing higher SNR that benefits depth estimation and 3D reconstruction. To further demonstrate the practicality of the system, we employ the standard VVC (H.266) encoder in Random Access configuration to compress the acquired color lenslet video. The pipeline achieves over 99.9% data reduction relative to raw YUV data, while maintaining negligible quality degradation. The system provides a practical end-to-end solution covering low-cost acquisition and storage-efficient compression for color light field applications.",
+      "authors": [
+        "Wanxin Shi",
+        "Lili Zhao",
+        "Jie Li",
+        "Meng Guo",
+        "Lei Yang",
+        "Wei Yu",
+        "Hongwei Chen"
+      ],
+      "categories": [],
+      "published": "2026-12-05",
+      "updated": "2026-12-05",
+      "pdf_url": "",
+      "source": "crossref",
+      "source_url": "https://doi.org/10.1117/12.3121532",
+      "doi": "10.1117/12.3121532",
+      "venue": "Optoelectronic Imaging and Multimedia Technology XIII",
+      "publication_year": 2026,
+      "publication_month": "2026-12",
+      "date_basis": "published",
+      "sources": [
+        "crossref"
+      ],
+      "content_scope": "abstract_only",
+      "tasks": [
+        "深度与视差估计",
+        "重建与插值"
+      ],
+      "relevance_score": 0.7,
+      "research_score": 0.55,
+      "experiment_score": 0.6,
+      "code_score": 0.2,
+      "rank_score": 0.63,
+      "evidence": "提出单色光场相机与RGB相机结合的低成本彩色光场采集系统，并利用VVC压缩采集的彩色光场视频。",
+      "report": {
+        "tldr": "仅基于公开摘要，未读取全文。论文提出一种低成本彩色光场视频采集系统：用单色光场相机配合一台RGB相机，经棋盘格几何标定把单张RGB图像映射到全部灰度多视角数据上，生成全彩透镜阵列光场输出；并用VVC/H.266随机接入配置压缩采集到的彩色光场视频，相对原始YUV数据实现超过99.9%的数据缩减且质量退化可忽略。",
+        "problem": "仅基于公开摘要，未读取全文。传统RGB光场相机需在光场传感器上布置彩色滤波阵列（CFA），带来硬件成本、系统复杂度与制造难度上升，同时CFA造成入射光损失、降低信噪比。论文针对彩色光场视频的采集成本与存储开销问题，提出以单色光场相机加普通RGB相机的组合替代彩色光场相机，并配套高效压缩流程，面向彩色光场应用提供端到端方案。",
+        "modeling": "仅基于公开摘要，未读取全文。系统建模核心是双相机几何关系：通过基于棋盘格的几何标定建立单色光场相机与RGB相机之间的对应，使单张RGB图像能够映射到单色光场相机采集的全部灰度多视角数据上，从而为每个视角赋予颜色，合成全彩透镜阵列光场。摘要未说明具体的相机模型、标定参数化形式、颜色传递函数或映射插值策略，论文材料未说明。",
+        "method": "仅基于公开摘要，未读取全文。方法流程可概括为：单色光场相机采集不含CFA的灰度多视角光场数据；RGB相机同步采集高分辨率彩色图像；利用棋盘格标定获得两相机间的几何映射；将RGB图像的颜色信息映射至各灰度视角，生成彩色透镜阵列光场视频；最后采用标准VVC（H.266）编码器在Random Access配置下对彩色光场视频进行压缩。摘要强调单色传感器覆盖全可见光谱且无CFA引起的光损失，因而具有更高SNR，有利于深度估计与三维重建。具体映射算法、颜色校正与压缩前的数据组织方式，论文材料未说明。",
+        "occlusion": "不适用。仅基于公开摘要，未读取全文。摘要未涉及去遮挡任务，也未提及视角互补、几何先验、遮挡掩码或遮挡区域恢复机制；论文材料未说明相关设计。",
+        "experiments": "仅基于公开摘要，未读取全文。摘要给出的实验性结论有限：相对原始YUV数据，所提流程实现超过99.9%的数据缩减，同时保持可忽略的质量退化；并指出单色传感器因无CFA光损失而具有更高SNR，有利于深度估计与三维重建。摘要未给出所用数据集名称、PSNR、SSIM、LPIPS等具体数值，也未报告参数量、编码速度或码率等指标，论文材料未说明。深度与视差估计的常用误差指标（如EPE、bad-pixel率等）在摘要中亦未报告。",
+        "resources": "仅基于公开摘要，未读取全文。摘要未提供代码链接、数据集地址、预训练模型或项目主页等信息，论文材料未说明。可确认的资源性信息仅为采用标准VVC（H.266）编码器及其Random Access配置，其余复现所需细节论文材料未说明。",
+        "limitations": "仅基于公开摘要，未读取全文。可识别的局限包括：系统依赖单色光场相机与RGB相机的双相机配置及棋盘格标定，标定精度与两相机同步、视差对颜色映射质量的影响在摘要中未量化；颜色信息来自单一RGB视角的映射，对遮挡与视角相关高光的处理能力论文材料未说明；压缩评估仅以“可忽略质量退化”定性表述，缺少客观指标与码率对比；摘要未报告深度估计与三维重建的定量结果。",
+        "insight": "仅基于公开摘要，未读取全文。该工作的启示在于以“单色光场传感+辅助RGB彩色化”解耦空间—角度采样与颜色采样，从硬件层面规避CFA光损失，提升SNR并降低彩色光场相机的成本与制造难度；同时把光场视频的存储问题交给成熟的标准编码器（VVC/H.266），以超过99.9%的数据缩减展示端到端实用性。对光场底层视觉研究而言，这一采集—压缩联合视角提示：颜色重建质量与压缩失真可能共同影响后续深度估计与三维重建，但摘要未给出相关定量验证，论文材料未说明。"
+      },
+      "issue_url": "https://github.com/WendingZhao/LF-PaperBot/issues/268",
+      "issue_number": 268,
+      "cover_url": "",
+      "first_seen": "20261206",
+      "last_seen": "20261206",
+      "appeared_dates": [
+        "20261206"
+      ],
+      "is_version_update": false
+    },
     {
       "base_id": "2611.17957",
       "arxiv_id": "2611.17957v1",
@@ -3464,7 +3525,12 @@
       "appeared_dates": [
         "20260705"
       ],
-      "is_version_update": false
+      "is_version_update": false,
+      "sources": [
+        "arxiv",
+        "crossref"
+      ],
+      "doi": "10.1109/icme66108.2026.11791403"
     },
     {
       "base_id": "2607.03494",
@@ -12400,7 +12466,10 @@
       "2611.17957"
     ],
     "20261122": [],
-    "20261129": []
+    "20261129": [],
+    "20261206": [
+      "crossref-8ba6fce96f6cb6feb2df"
+    ]
   },
   "source_runs": {
     "20261018": {
@@ -13705,6 +13774,21 @@
       "crossref": {
         "status": "partial",
         "count": 11,
+        "error": "result limit reached; increase CROSSREF_MAX_PAGES"
+      },
+      "cvf": {
+        "status": "ok",
+        "count": 13
+      }
+    },
+    "20261206": {
+      "arxiv": {
+        "status": "ok",
+        "count": 4
+      },
+      "crossref": {
+        "status": "partial",
+        "count": 43,
         "error": "result limit reached; increase CROSSREF_MAX_PAGES"
       },
       "cvf": {
