@@ -1,7 +1,63 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T17:26:54.453606+08:00",
+  "updated_at": "2026-12-14T23:15:05.959231+08:00",
   "papers": [
+    {
+      "base_id": "crossref-e97973fdb7bcaad8923b",
+      "arxiv_id": "crossref-e97973fdb7bcaad8923b",
+      "version": 1,
+      "title": "A Survey of Deep Learning-Based Light Field Image Spatial Super-Resolution",
+      "abstract": "Light field (LF) imaging is an important paradigm in computational photography, capturing both spatial and angular information to represent the four-dimensional (4D) radiance of a scene. However, the inherent trade-off between spatial and angular resolution in LF acquisition limits the quality of reconstructed views, motivating the development of spatial super-resolution (LFSSR) techniques. In recent years, deep learning-based LFSSR has evolved from conventional convolutional neural networks (CNNs) toward more diverse architectures, including Transformers, state space models (SSMs), and implicit neural representations (INRs). This paper presents a survey of deep learning-based LFSSR methods. First, it reviews the fundamental principles of LF imaging, data representations, problem formulations, and evaluation metrics. Then, it introduces a multi-dimensional taxonomy that examines existing methods from three complementary perspectives: architectural paradigms, spatial–angular modeling strategies, and reconstruction representations. Representative approaches are further analyzed to highlight their methodological characteristics, strengths, and limitations.In addition, quantitative results reported in existing studies are compiled and compared in terms of reconstruction quality (PSNR and SSIM) and theoretical computational cost (model parameters and FLOPs), while accounting for differences in experimental settings and data sources. Visual reconstruction quality and geometric consistency are further discussed to provide complementary perspectives on LF reconstruction. Finally, open challenges and potential research directions are discussed, particularly regarding spatial–angular dependency modeling, geometry-aware reconstruction, continuous-scale representation, and practical computational efficiency. This survey aims to provide a structured overview of the development of LFSSR and useful insights for future research.",
+      "authors": [
+        "Xiyao Hua",
+        "Boni Su",
+        "Daili Yang"
+      ],
+      "categories": [],
+      "published": "2026-12-05",
+      "updated": "2026-12-05",
+      "pdf_url": "",
+      "source": "crossref",
+      "source_url": "https://doi.org/10.3390/photonics13121157",
+      "doi": "10.3390/photonics13121157",
+      "venue": "Photonics",
+      "publication_year": 2026,
+      "publication_month": "2026-12",
+      "date_basis": "indexed",
+      "sources": [
+        "crossref"
+      ],
+      "content_scope": "abstract_only",
+      "tasks": [
+        "空间超分"
+      ],
+      "relevance_score": 0.9,
+      "research_score": 0.6,
+      "experiment_score": 0.4,
+      "code_score": 0.0,
+      "rank_score": 0.72,
+      "evidence": "该综述系统梳理基于深度学习的光场图像空间超分辨率方法、架构与空间—角度建模策略。",
+      "report": {
+        "tldr": "仅基于公开摘要，未读取全文。该文是一篇关于深度学习光场图像空间超分（LFSSR）的综述，梳理了从CNN到Transformer、状态空间模型和隐式神经表示等架构演进，提出架构范式、空间—角度建模策略和重建表示三个维度的分类体系，并汇总比较PSNR、SSIM、参数量和FLOPs等指标，讨论视觉质量与几何一致性，最后指出空间—角度依赖建模、几何感知重建、连续尺度表示和实际计算效率等开放挑战。",
+        "problem": "仅基于公开摘要，未读取全文。光场成像同时捕获空间与角度信息以表示四维辐射场，但采集过程中空间分辨率与角度分辨率存在固有折衷，限制了重建视图的质量，因此需要光场图像空间超分（LFSSR）技术。摘要指出，深度学习LFSSR已从传统CNN发展到Transformer、状态空间模型（SSMs）和隐式神经表示（INRs）等更多样化架构，但现有研究在方法体系、评价口径和实际效率方面仍需系统梳理。",
+        "modeling": "仅基于公开摘要，未读取全文。摘要说明该综述回顾了光场成像基本原理、数据表示、问题形式化和评价指标，并提出多维分类法，从三个互补视角审视现有方法：架构范式、空间—角度建模策略和重建表示。摘要未给出具体的问题形式化公式、数据表示细节或各分类维度的子类定义，论文材料未说明。",
+        "method": "仅基于公开摘要，未读取全文。作为综述，该文对代表性方法进行分析，突出其方法特征、优势与局限；定量比较重建质量（PSNR和SSIM）与理论计算成本（模型参数量和FLOPs），并考虑实验设置与数据来源差异；进一步讨论视觉重建质量和几何一致性。摘要未说明具体纳入的方法清单、分类细则、比较表格内容或任何方法实现细节，论文材料未说明。",
+        "occlusion": "不适用。摘要未将去遮挡列为任务或讨论重点；其涉及的是光场空间超分、空间—角度建模和几何一致性，未说明视角互补、几何先验、遮挡掩码或遮挡区域恢复机制。",
+        "experiments": "仅基于公开摘要，未读取全文。摘要称该文汇编并比较了已有研究报告的定量结果，指标包括重建质量（PSNR和SSIM）与理论计算成本（模型参数量和FLOPs），并考虑实验设置和数据来源差异；还讨论了视觉重建质量和几何一致性。摘要未给出具体数据集名称、PSNR/SSIM数值、LPIPS结果、参数量、FLOPs或运行速度，论文材料未说明。",
+        "resources": "仅基于公开摘要，未读取全文。摘要未说明代码链接、数据集获取方式、预训练模型、计算资源或复现实验配置，论文材料未说明。",
+        "limitations": "仅基于公开摘要，未读取全文。摘要指出现有研究在空间—角度依赖建模、几何感知重建、连续尺度表示和实际计算效率方面仍存在开放挑战；同时强调比较定量结果时需考虑实验设置与数据来源差异。摘要未具体说明各方法的局限、综述本身的覆盖范围限制或未纳入的文献类型，论文材料未说明。",
+        "insight": "仅基于公开摘要，未读取全文。该综述的价值在于以架构范式、空间—角度建模策略和重建表示三个维度组织深度学习LFSSR研究，并将重建质量与理论计算成本并列比较，同时补充视觉质量和几何一致性视角。摘要提示未来研究可关注空间—角度依赖建模、几何感知重建、连续尺度表示和实际计算效率；但具体技术路线、方法优劣排序和可复现结论需依赖全文，论文材料未说明。"
+      },
+      "issue_url": "https://github.com/WendingZhao/LF-PaperBot/issues/269",
+      "issue_number": 269,
+      "cover_url": "",
+      "first_seen": "20261213",
+      "last_seen": "20261213",
+      "appeared_dates": [
+        "20261213"
+      ],
+      "is_version_update": false
+    },
     {
       "base_id": "crossref-8ba6fce96f6cb6feb2df",
       "arxiv_id": "crossref-8ba6fce96f6cb6feb2df",
@@ -12469,6 +12525,9 @@
     "20261129": [],
     "20261206": [
       "crossref-8ba6fce96f6cb6feb2df"
+    ],
+    "20261213": [
+      "crossref-e97973fdb7bcaad8923b"
     ]
   },
   "source_runs": {
@@ -13789,6 +13848,21 @@
       "crossref": {
         "status": "partial",
         "count": 43,
+        "error": "result limit reached; increase CROSSREF_MAX_PAGES"
+      },
+      "cvf": {
+        "status": "ok",
+        "count": 13
+      }
+    },
+    "20261213": {
+      "arxiv": {
+        "status": "ok",
+        "count": 3
+      },
+      "crossref": {
+        "status": "partial",
+        "count": 10,
         "error": "result limit reached; increase CROSSREF_MAX_PAGES"
       },
       "cvf": {
